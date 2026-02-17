@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create — MARC Puzzles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="text-xl font-bold text-white">MARC Puzzles</a>
+                <div class="flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Home</a>
+                    <a href="play.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Play</a>
+                    <a href="create.html" class="nav-link active text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Create</a>
+                    <a href="about.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold text-white mb-8">Create a Puzzle</h1>
+
+        <!-- Metadata -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-gray-800 p-4 rounded-lg">
+                <label for="metaphor" class="block text-sm font-medium text-gray-400 mb-1">Metaphor / Title</label>
+                <input type="text" id="metaphor" placeholder="e.g. The floor is lava"
+                    class="w-full bg-gray-700 text-white rounded-md p-2 border border-gray-600 focus:border-indigo-500 focus:outline-none">
+            </div>
+            <div class="bg-gray-800 p-4 rounded-lg">
+                <label for="author" class="block text-sm font-medium text-gray-400 mb-1">Your Name</label>
+                <input type="text" id="author" placeholder="Display name"
+                    class="w-full bg-gray-700 text-white rounded-md p-2 border border-gray-600 focus:border-indigo-500 focus:outline-none">
+            </div>
+            <div class="bg-gray-800 p-4 rounded-lg">
+                <label for="scene-desc" class="block text-sm font-medium text-gray-400 mb-1">Scene Description (optional)</label>
+                <input type="text" id="scene-desc" placeholder="Describe what the test input looks like"
+                    class="w-full bg-gray-700 text-white rounded-md p-2 border border-gray-600 focus:border-indigo-500 focus:outline-none">
+            </div>
+        </div>
+
+        <!-- Color Palette (persistent) -->
+        <div class="bg-gray-800 rounded-lg p-4 mb-8">
+            <p class="text-sm font-medium text-gray-400 mb-2">Paint Color</p>
+            <div id="global-palette" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Training Pairs -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold text-white">Training Pairs</h2>
+                <button id="add-train-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 px-4 rounded-lg transition">
+                    + Add Training Pair
+                </button>
+            </div>
+            <div id="train-pairs" class="space-y-6">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- Test Pairs -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold text-white">Test Pairs</h2>
+                <button id="add-test-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 px-4 rounded-lg transition">
+                    + Add Test Pair
+                </button>
+            </div>
+            <div id="test-pairs" class="space-y-6">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap gap-4 justify-end mb-8">
+            <button id="import-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                Import JSON
+            </button>
+            <button id="export-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                Export JSON
+            </button>
+            <button id="preview-btn" class="bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-6 rounded-lg transition">
+                Preview
+            </button>
+            <button id="submit-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded-lg transition text-lg">
+                Submit for Review
+            </button>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal-backdrop hidden">
+        <div class="bg-gray-800 rounded-xl p-8 max-w-5xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Puzzle Preview</h2>
+                <button id="close-preview" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div id="preview-content"></div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal-backdrop hidden">
+        <div class="bg-gray-800 rounded-xl p-8 max-w-lg w-full mx-4">
+            <h2 class="text-2xl font-bold text-white mb-4">Import Puzzle JSON</h2>
+            <textarea id="import-json" rows="10" placeholder="Paste JSON here..."
+                class="w-full bg-gray-700 text-white rounded-md p-3 border border-gray-600 focus:border-indigo-500 focus:outline-none font-mono text-sm mb-4"></textarea>
+            <div class="flex justify-end gap-3">
+                <button id="cancel-import" class="bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg transition">Cancel</button>
+                <button id="confirm-import" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg transition">Import</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="file-input" accept=".json" class="hidden">
+
+    <!-- Toast -->
+    <div id="toast" class="toast bg-green-600"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>MARC Puzzles — Metaphor-Augmented Reasoning for Cognition</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="about.html" class="hover:text-gray-300">About</a>
+                <a href="admin.html" class="hover:text-gray-300">Admin</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/grid-renderer.js"></script>
+    <script src="js/puzzle-utils.js"></script>
+    <script src="js/db.js"></script>
+    <script>
+        let selectedColor = 0;
+        let trainPairs = [];
+        let testPairs = [];
+
+        // Each pair: { input: { editor, rows, cols }, output: { editor, rows, cols } }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+
+            // Global palette
+            const paletteEl = document.getElementById('global-palette');
+            paletteEl.appendChild(renderPalette((color) => {
+                selectedColor = color;
+                // Update all editors
+                [...trainPairs, ...testPairs].forEach(pair => {
+                    pair.input.editor.setSelectedColor(color);
+                    pair.output.editor.setSelectedColor(color);
+                });
+            }, 0));
+
+            // Add initial training pair
+            addPair('train');
+
+            // Event listeners
+            document.getElementById('add-train-btn').addEventListener('click', () => addPair('train'));
+            document.getElementById('add-test-btn').addEventListener('click', () => addPair('test'));
+            document.getElementById('submit-btn').addEventListener('click', submitPuzzleHandler);
+            document.getElementById('export-btn').addEventListener('click', exportPuzzle);
+            document.getElementById('preview-btn').addEventListener('click', showPreview);
+            document.getElementById('close-preview').addEventListener('click', () => {
+                document.getElementById('preview-modal').classList.add('hidden');
+            });
+            document.getElementById('import-btn').addEventListener('click', () => {
+                document.getElementById('import-modal').classList.remove('hidden');
+            });
+            document.getElementById('cancel-import').addEventListener('click', () => {
+                document.getElementById('import-modal').classList.add('hidden');
+            });
+            document.getElementById('confirm-import').addEventListener('click', importPuzzle);
+        });
+
+        function addPair(section, inputData = null, outputData = null) {
+            const list = section === 'train' ? trainPairs : testPairs;
+            const container = document.getElementById(`${section}-pairs`);
+            const idx = list.length;
+
+            const defaultRows = 5;
+            const defaultCols = 5;
+            const inputGrid = inputData || createBlankGrid(defaultRows, defaultCols);
+            const outputGrid = outputData || createBlankGrid(defaultRows, defaultCols);
+
+            const pairEl = document.createElement('div');
+            pairEl.className = 'bg-gray-800 rounded-xl p-5 border border-gray-700';
+            pairEl.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-gray-300">${section === 'train' ? 'Training' : 'Test'} Pair ${idx + 1}</h3>
+                    <button class="remove-pair text-red-400 hover:text-red-300 text-sm">Remove</button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="text-sm font-medium text-gray-400">Input</p>
+                            <label class="text-xs text-gray-500">Rows:</label>
+                            <input type="number" class="input-rows bg-gray-700 text-white rounded px-2 py-1 w-16 text-xs border border-gray-600" value="${inputGrid.length}" min="1" max="30">
+                            <label class="text-xs text-gray-500">Cols:</label>
+                            <input type="number" class="input-cols bg-gray-700 text-white rounded px-2 py-1 w-16 text-xs border border-gray-600" value="${inputGrid[0]?.length || defaultCols}" min="1" max="30">
+                        </div>
+                        <div class="input-grid overflow-auto"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <p class="text-sm font-medium text-gray-400">Output</p>
+                            <label class="text-xs text-gray-500">Rows:</label>
+                            <input type="number" class="output-rows bg-gray-700 text-white rounded px-2 py-1 w-16 text-xs border border-gray-600" value="${outputGrid.length}" min="1" max="30">
+                            <label class="text-xs text-gray-500">Cols:</label>
+                            <input type="number" class="output-cols bg-gray-700 text-white rounded px-2 py-1 w-16 text-xs border border-gray-600" value="${outputGrid[0]?.length || defaultCols}" min="1" max="30">
+                        </div>
+                        <div class="output-grid overflow-auto"></div>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(pairEl);
+
+            // Render editable grids
+            const inputContainer = pairEl.querySelector('.input-grid');
+            const outputContainer = pairEl.querySelector('.output-grid');
+
+            const inputEditor = renderEditableGrid(inputGrid, {
+                cellSize: '2rem',
+                container: inputContainer,
+                selectedColor,
+            });
+            const outputEditor = renderEditableGrid(outputGrid, {
+                cellSize: '2rem',
+                container: outputContainer,
+                selectedColor,
+            });
+
+            const pairData = {
+                element: pairEl,
+                input: { editor: inputEditor },
+                output: { editor: outputEditor },
+            };
+            list.push(pairData);
+
+            // Resize handlers
+            const resizeHandler = (type) => {
+                const rowsInput = pairEl.querySelector(`.${type}-rows`);
+                const colsInput = pairEl.querySelector(`.${type}-cols`);
+                const handler = () => {
+                    const rows = Math.max(1, Math.min(30, parseInt(rowsInput.value) || 5));
+                    const cols = Math.max(1, Math.min(30, parseInt(colsInput.value) || 5));
+                    const currentData = pairData[type].editor.getData();
+                    const resized = resizeGrid(currentData, rows, cols);
+                    const gridContainer = pairEl.querySelector(`.${type}-grid`);
+                    pairData[type].editor = renderEditableGrid(resized, {
+                        cellSize: '2rem',
+                        container: gridContainer,
+                        selectedColor,
+                    });
+                };
+                rowsInput.addEventListener('change', handler);
+                colsInput.addEventListener('change', handler);
+            };
+            resizeHandler('input');
+            resizeHandler('output');
+
+            // Remove handler
+            pairEl.querySelector('.remove-pair').addEventListener('click', () => {
+                const idx = list.indexOf(pairData);
+                if (idx >= 0) list.splice(idx, 1);
+                pairEl.remove();
+                renumberPairs(section);
+            });
+        }
+
+        function renumberPairs(section) {
+            const container = document.getElementById(`${section}-pairs`);
+            const headers = container.querySelectorAll('h3');
+            const label = section === 'train' ? 'Training' : 'Test';
+            headers.forEach((h, i) => { h.textContent = `${label} Pair ${i + 1}`; });
+        }
+
+        function buildPuzzleData() {
+            return {
+                metaphor: document.getElementById('metaphor').value.trim(),
+                description: document.getElementById('author').value.trim(),
+                scene_description: document.getElementById('scene-desc').value.trim() || 'none',
+                submittedBy: document.getElementById('author').value.trim(),
+                train: trainPairs.map(p => ({
+                    input: p.input.editor.getData(),
+                    output: p.output.editor.getData(),
+                })),
+                test: testPairs.map(p => ({
+                    input: p.input.editor.getData(),
+                    output: p.output.editor.getData(),
+                })),
+            };
+        }
+
+        async function submitPuzzleHandler() {
+            const data = buildPuzzleData();
+            const { valid, errors } = validatePuzzle(data);
+
+            if (!valid) {
+                showToast('Errors: ' + errors.join(', '), 'bg-red-600');
+                return;
+            }
+
+            try {
+                await submitPuzzle(data);
+                showToast('Puzzle submitted for review!', 'bg-green-600');
+            } catch (e) {
+                console.error('Submit error:', e);
+                showToast('Error submitting puzzle', 'bg-red-600');
+            }
+        }
+
+        function exportPuzzle() {
+            const data = buildPuzzleData();
+            const json = JSON.stringify(puzzleToJSON(data), null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (data.metaphor || 'puzzle').replace(/[^a-zA-Z0-9]/g, '') + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importPuzzle() {
+            const jsonText = document.getElementById('import-json').value.trim();
+            if (!jsonText) return;
+
+            try {
+                const raw = JSON.parse(jsonText);
+                const puzzle = normalizePuzzle(raw);
+
+                // Clear existing pairs
+                trainPairs = [];
+                testPairs = [];
+                document.getElementById('train-pairs').innerHTML = '';
+                document.getElementById('test-pairs').innerHTML = '';
+
+                // Set metadata
+                document.getElementById('metaphor').value = puzzle.metaphor || '';
+                document.getElementById('author').value = puzzle.description || '';
+                document.getElementById('scene-desc').value = puzzle.scene_description || '';
+
+                // Add pairs
+                (puzzle.train || []).forEach(p => addPair('train', p.input, p.output));
+                (puzzle.test || []).forEach(p => addPair('test', p.input, p.output));
+
+                document.getElementById('import-modal').classList.add('hidden');
+                showToast('Puzzle imported!', 'bg-green-600');
+            } catch (e) {
+                showToast('Invalid JSON: ' + e.message, 'bg-red-600');
+            }
+        }
+
+        function showPreview() {
+            const data = buildPuzzleData();
+            const content = document.getElementById('preview-content');
+            content.innerHTML = '';
+
+            // Title
+            const title = document.createElement('h3');
+            title.className = 'text-xl font-bold text-indigo-400 mb-6';
+            title.textContent = `"${data.metaphor || 'Untitled'}"`;
+            content.appendChild(title);
+
+            // Training pairs
+            (data.train || []).forEach((pair, idx) => {
+                const section = document.createElement('div');
+                section.className = 'mb-6';
+                section.innerHTML = `<h4 class="text-sm font-medium text-gray-400 mb-3">Training Example ${idx + 1}</h4>`;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'grid md:grid-cols-2 gap-6';
+
+                const inputWrap = document.createElement('div');
+                inputWrap.innerHTML = '<p class="text-xs text-gray-500 mb-2">Input</p>';
+                const inputGridEl = document.createElement('div');
+                inputGridEl.className = 'flex justify-center';
+                inputGridEl.appendChild(renderGrid(pair.input, { showValues: true }));
+                inputWrap.appendChild(inputGridEl);
+
+                const outputWrap = document.createElement('div');
+                outputWrap.innerHTML = '<p class="text-xs text-gray-500 mb-2">Output</p>';
+                const outputGridEl = document.createElement('div');
+                outputGridEl.className = 'flex justify-center';
+                outputGridEl.appendChild(renderGrid(pair.output, { showValues: true }));
+                outputWrap.appendChild(outputGridEl);
+
+                wrapper.appendChild(inputWrap);
+                wrapper.appendChild(outputWrap);
+                section.appendChild(wrapper);
+                content.appendChild(section);
+            });
+
+            // Test pairs
+            (data.test || []).forEach((pair, idx) => {
+                const section = document.createElement('div');
+                section.className = 'mb-6 border-t border-gray-700 pt-6';
+                section.innerHTML = `<h4 class="text-sm font-medium text-gray-400 mb-3">Test ${idx + 1}</h4>`;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'grid md:grid-cols-2 gap-6';
+
+                const inputWrap = document.createElement('div');
+                inputWrap.innerHTML = '<p class="text-xs text-gray-500 mb-2">Test Input</p>';
+                const inputGridEl = document.createElement('div');
+                inputGridEl.className = 'flex justify-center';
+                inputGridEl.appendChild(renderGrid(pair.input, { showValues: true }));
+                inputWrap.appendChild(inputGridEl);
+
+                const outputWrap = document.createElement('div');
+                outputWrap.innerHTML = '<p class="text-xs text-gray-500 mb-2">Expected Output</p>';
+                const outputGridEl = document.createElement('div');
+                outputGridEl.className = 'flex justify-center';
+                outputGridEl.appendChild(renderGrid(pair.output, { showValues: true }));
+                outputWrap.appendChild(outputGridEl);
+
+                wrapper.appendChild(inputWrap);
+                wrapper.appendChild(outputWrap);
+                section.appendChild(wrapper);
+                content.appendChild(section);
+            });
+
+            document.getElementById('preview-modal').classList.remove('hidden');
+        }
+
+        function showToast(msg, bg = 'bg-green-600') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = `toast ${bg} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

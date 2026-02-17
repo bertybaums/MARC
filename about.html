@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — MARC Puzzles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="text-xl font-bold text-white">MARC Puzzles</a>
+                <div class="flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Home</a>
+                    <a href="play.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Play</a>
+                    <a href="create.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Create</a>
+                    <a href="about.html" class="nav-link active text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <h1 class="text-4xl font-bold text-white mb-8">About MARC Puzzles</h1>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-white mb-4">What are ARC Puzzles?</h2>
+            <div class="bg-gray-800 rounded-xl p-6 text-gray-300 space-y-4">
+                <p>
+                    The <strong>Abstraction and Reasoning Corpus (ARC)</strong> is a benchmark created by
+                    Fran&ccedil;ois Chollet to measure general intelligence in AI systems. Each puzzle consists of
+                    colored grids where the solver must discover a hidden transformation rule from a few training
+                    examples, then apply it to a new test input.
+                </p>
+                <p>
+                    ARC puzzles test <em>fluid intelligence</em> — the ability to reason about novel problems
+                    without relying on memorized patterns. They remain one of the hardest challenges for AI.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-white mb-4">What Makes MARC Different?</h2>
+            <div class="bg-gray-800 rounded-xl p-6 text-gray-300 space-y-4">
+                <p>
+                    <strong>MARC (Metaphor-Augmented Reasoning for Cognition)</strong> extends ARC by adding a
+                    metaphorical hint to each puzzle. Instead of discovering the rule purely from visual patterns,
+                    solvers get a natural language metaphor like "The floor is lava" or "Robin Hood" that hints
+                    at the transformation.
+                </p>
+                <p>
+                    This tests a different kind of reasoning — the ability to bridge abstract language with
+                    visual pattern recognition. It's inspired by how humans naturally use metaphors to understand
+                    and communicate complex ideas.
+                </p>
+                <p>
+                    MARC puzzles are created by humans, each encoding a creative metaphor as a grid transformation.
+                    They range from intuitive to deeply abstract.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-white mb-4">The Color Palette</h2>
+            <div class="bg-gray-800 rounded-xl p-6">
+                <p class="text-gray-300 mb-4">All puzzles use a 10-color palette (values 0-9):</p>
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-3">
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-0 grid-cell mx-auto mb-1 text-sm">0</div>
+                        <span class="text-xs text-gray-400">Black</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-1 grid-cell mx-auto mb-1 text-sm">1</div>
+                        <span class="text-xs text-gray-400">Red</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-2 grid-cell mx-auto mb-1 text-sm">2</div>
+                        <span class="text-xs text-gray-400">Green</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-3 grid-cell mx-auto mb-1 text-sm">3</div>
+                        <span class="text-xs text-gray-400">Blue</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-4 grid-cell mx-auto mb-1 text-sm">4</div>
+                        <span class="text-xs text-gray-400">Yellow</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-5 grid-cell mx-auto mb-1 text-sm">5</div>
+                        <span class="text-xs text-gray-400">Purple</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-6 grid-cell mx-auto mb-1 text-sm">6</div>
+                        <span class="text-xs text-gray-400">Orange</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-7 grid-cell mx-auto mb-1 text-sm">7</div>
+                        <span class="text-xs text-gray-400">Teal</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-8 grid-cell mx-auto mb-1 text-sm">8</div>
+                        <span class="text-xs text-gray-400">Pink</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded color-9 grid-cell mx-auto mb-1 text-sm">9</div>
+                        <span class="text-xs text-gray-400">Gray</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-white mb-4">Creating Good Puzzles</h2>
+            <div class="bg-gray-800 rounded-xl p-6 text-gray-300 space-y-4">
+                <p>If you want to create your own MARC puzzle, here are some guidelines:</p>
+                <ul class="list-disc list-inside space-y-2 ml-2">
+                    <li><strong>Start with a metaphor.</strong> Think of a vivid phrase or concept, then design a grid transformation that embodies it.</li>
+                    <li><strong>Keep it solvable.</strong> A human who understands the metaphor should be able to figure out the rule from 2-3 training examples.</li>
+                    <li><strong>Be consistent.</strong> The rule must apply the same way across all training and test cases.</li>
+                    <li><strong>Use the colors meaningfully.</strong> Assign semantic roles to colors (e.g., "water is blue, land is green") that relate to your metaphor.</li>
+                    <li><strong>Include 2-4 training pairs</strong> and at least 1 test pair. More examples help, but too many can make the puzzle tedious.</li>
+                    <li><strong>Vary the grids.</strong> Don't make all training examples identical sizes or layouts. Variation helps confirm the solver truly understands the rule.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-white mb-4">Credits & Links</h2>
+            <div class="bg-gray-800 rounded-xl p-6 text-gray-300 space-y-3">
+                <p>MARC puzzles were developed at the University of Idaho.</p>
+                <p>The original ARC benchmark was created by <a href="https://arcprize.org/" class="text-indigo-400 hover:text-indigo-300 underline" target="_blank" rel="noopener">Fran&ccedil;ois Chollet</a>.</p>
+                <p>Original MARC site: <a href="https://marc.nkn.uidaho.edu" class="text-indigo-400 hover:text-indigo-300 underline" target="_blank" rel="noopener">marc.nkn.uidaho.edu</a></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>MARC Puzzles — Metaphor-Augmented Reasoning for Cognition</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="about.html" class="hover:text-gray-300">About</a>
+                <a href="admin.html" class="hover:text-gray-300">Admin</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

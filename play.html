@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play — MARC Puzzles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="text-xl font-bold text-white">MARC Puzzles</a>
+                <div class="flex space-x-6">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Home</a>
+                    <a href="play.html" class="nav-link active text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Play</a>
+                    <a href="create.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Create</a>
+                    <a href="about.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Puzzle Browser View -->
+        <div id="browser-view">
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-3xl font-bold text-white">Browse Puzzles</h1>
+                <div class="flex items-center gap-3">
+                    <input type="text" id="search-input" placeholder="Search puzzles..."
+                        class="bg-gray-800 text-white rounded-lg px-4 py-2 border border-gray-700 focus:border-indigo-500 focus:outline-none w-64">
+                    <select id="sort-select" class="bg-gray-800 text-white rounded-lg px-3 py-2 border border-gray-700 focus:outline-none">
+                        <option value="name">Name</option>
+                        <option value="difficulty">Difficulty</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="puzzle-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Puzzle cards rendered here -->
+            </div>
+
+            <div id="loading-msg" class="text-center py-20 text-gray-500">
+                Loading puzzles...
+            </div>
+        </div>
+
+        <!-- Puzzle Solve View (hidden by default) -->
+        <div id="solve-view" class="hidden">
+            <button id="back-btn" class="mb-6 text-gray-400 hover:text-white flex items-center gap-2 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                Back to puzzles
+            </button>
+
+            <!-- Puzzle Header -->
+            <div class="mb-8">
+                <h1 id="puzzle-title" class="text-3xl font-bold text-white mb-2"></h1>
+                <div class="flex items-center gap-4 text-gray-400">
+                    <span id="puzzle-metaphor" class="text-indigo-400 font-medium text-lg"></span>
+                    <span id="puzzle-author" class="text-sm"></span>
+                    <span id="puzzle-badge" class="text-xs px-2 py-1 rounded-full text-white"></span>
+                </div>
+            </div>
+
+            <!-- Training Pairs -->
+            <div id="training-section" class="mb-10">
+                <h2 class="text-xl font-semibold text-white mb-4">Training Examples</h2>
+                <div id="training-pairs" class="space-y-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Test Section -->
+            <div id="test-section" class="bg-gray-800 rounded-xl p-6">
+                <h2 class="text-xl font-semibold text-white mb-4">Test — Your Turn!</h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Test Input (read-only) -->
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 mb-3">Test Input</p>
+                        <div id="test-input-grid" class="flex justify-center overflow-auto"></div>
+                    </div>
+
+                    <!-- User's Answer (editable) -->
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 mb-3">Your Answer</p>
+                        <div id="answer-grid" class="flex justify-center overflow-auto"></div>
+                    </div>
+                </div>
+
+                <!-- Palette -->
+                <div class="mt-6">
+                    <p class="text-sm font-medium text-gray-400 mb-2">Color Palette (click to select, then paint cells)</p>
+                    <div id="color-palette" class="flex justify-center"></div>
+                </div>
+
+                <!-- Controls -->
+                <div class="mt-6 flex justify-center gap-4">
+                    <button id="clear-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                        Clear Grid
+                    </button>
+                    <button id="copy-input-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition">
+                        Copy Input
+                    </button>
+                    <button id="submit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-8 rounded-lg transition text-lg">
+                        Check Answer
+                    </button>
+                </div>
+
+                <!-- Result feedback -->
+                <div id="result-feedback" class="mt-6 text-center hidden">
+                    <div id="result-message" class="text-2xl font-bold py-4"></div>
+                    <div id="expected-output" class="hidden mt-4">
+                        <p class="text-sm text-gray-400 mb-2">Expected output:</p>
+                        <div id="expected-grid" class="flex justify-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast bg-green-600"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>MARC Puzzles — Metaphor-Augmented Reasoning for Cognition</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="about.html" class="hover:text-gray-300">About</a>
+                <a href="admin.html" class="hover:text-gray-300">Admin</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/grid-renderer.js"></script>
+    <script src="js/puzzle-utils.js"></script>
+    <script src="js/db.js"></script>
+    <script>
+        let allPuzzles = [];
+        let currentPuzzle = null;
+        let answerEditor = null;
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', async () => {
+            initFirebase();
+            await loadPuzzles();
+
+            // Check URL for direct puzzle link
+            const params = new URLSearchParams(window.location.search);
+            const puzzleId = params.get('puzzle');
+            if (puzzleId) {
+                const puzzle = allPuzzles.find(p => p.id === puzzleId);
+                if (puzzle) openPuzzle(puzzle);
+            }
+
+            // Event listeners
+            document.getElementById('back-btn').addEventListener('click', closePuzzle);
+            document.getElementById('submit-btn').addEventListener('click', checkAnswer);
+            document.getElementById('clear-btn').addEventListener('click', clearAnswer);
+            document.getElementById('copy-input-btn').addEventListener('click', copyInputToAnswer);
+            document.getElementById('search-input').addEventListener('input', filterPuzzles);
+            document.getElementById('sort-select').addEventListener('change', filterPuzzles);
+        });
+
+        // ========== PUZZLE BROWSER ==========
+        async function loadPuzzles() {
+            try {
+                allPuzzles = await getApprovedPuzzles();
+                allPuzzles = allPuzzles.map(p => normalizePuzzle(p));
+                renderPuzzleCards(allPuzzles);
+                document.getElementById('loading-msg').classList.add('hidden');
+            } catch (e) {
+                console.error('Error loading puzzles:', e);
+                document.getElementById('loading-msg').textContent = 'Error loading puzzles. Please refresh.';
+            }
+        }
+
+        function renderPuzzleCards(puzzles) {
+            const grid = document.getElementById('puzzle-grid');
+            grid.innerHTML = '';
+
+            if (puzzles.length === 0) {
+                grid.innerHTML = '<p class="text-gray-500 col-span-full text-center py-10">No puzzles found.</p>';
+                return;
+            }
+
+            puzzles.forEach(puzzle => {
+                const diff = getDifficulty(puzzle.solveCount || 0, puzzle.attemptCount || 0);
+                const preview = puzzle.train?.[0]?.input || [[0]];
+
+                const card = document.createElement('div');
+                card.className = 'puzzle-card bg-gray-800 rounded-xl p-5 cursor-pointer border border-gray-700 hover:border-indigo-500';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-lg font-semibold text-white leading-tight">${escapeHtml(puzzle.metaphor || puzzle.title || 'Untitled')}</h3>
+                        <span class="text-xs px-2 py-1 rounded-full text-white flex-shrink-0 ml-2 ${diff.class}">${diff.label}</span>
+                    </div>
+                    <div class="mb-3 flex justify-center" id="preview-${puzzle.id}"></div>
+                    <div class="flex justify-between items-center text-xs text-gray-500">
+                        <span>${puzzle.description || puzzle.submittedBy || ''}</span>
+                        <span>${puzzle.train?.length || 0} examples</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openPuzzle(puzzle));
+                grid.appendChild(card);
+
+                // Render mini preview
+                const previewEl = card.querySelector(`#preview-${puzzle.id}`);
+                previewEl.appendChild(renderMiniGrid(preview, '0.6rem'));
+            });
+        }
+
+        function filterPuzzles() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const sort = document.getElementById('sort-select').value;
+
+            let filtered = allPuzzles.filter(p => {
+                const text = `${p.metaphor || ''} ${p.title || ''} ${p.description || ''}`.toLowerCase();
+                return text.includes(query);
+            });
+
+            if (sort === 'difficulty') {
+                filtered.sort((a, b) => {
+                    const rateA = (a.attemptCount || 0) > 0 ? (a.solveCount || 0) / a.attemptCount : 0.5;
+                    const rateB = (b.attemptCount || 0) > 0 ? (b.solveCount || 0) / b.attemptCount : 0.5;
+                    return rateA - rateB;
+                });
+            } else if (sort === 'name') {
+                filtered.sort((a, b) => (a.metaphor || '').localeCompare(b.metaphor || ''));
+            }
+
+            renderPuzzleCards(filtered);
+        }
+
+        // ========== PUZZLE SOLVER ==========
+        function openPuzzle(puzzle) {
+            currentPuzzle = puzzle;
+            document.getElementById('browser-view').classList.add('hidden');
+            document.getElementById('solve-view').classList.remove('hidden');
+
+            // Update URL
+            history.pushState(null, '', `?puzzle=${puzzle.id}`);
+
+            // Header
+            document.getElementById('puzzle-title').textContent = puzzle.metaphor || puzzle.title || 'Untitled';
+            document.getElementById('puzzle-metaphor').textContent = `"${puzzle.metaphor || ''}"`;
+            document.getElementById('puzzle-author').textContent = puzzle.description ? `by ${puzzle.description}` : '';
+            const diff = getDifficulty(puzzle.solveCount || 0, puzzle.attemptCount || 0);
+            const badge = document.getElementById('puzzle-badge');
+            badge.textContent = diff.label;
+            badge.className = `text-xs px-2 py-1 rounded-full text-white ${diff.class}`;
+
+            // Training pairs
+            const trainingContainer = document.getElementById('training-pairs');
+            trainingContainer.innerHTML = '';
+            (puzzle.train || []).forEach((pair, idx) => {
+                const pairEl = document.createElement('div');
+                pairEl.className = 'bg-gray-800 rounded-xl p-5 border border-gray-700';
+                pairEl.innerHTML = `
+                    <h3 class="text-sm font-medium text-gray-400 mb-3">Example ${idx + 1}</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-xs text-gray-500 mb-2">Input</p>
+                            <div class="flex justify-center overflow-auto" id="train-input-${idx}"></div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 mb-2">Output</p>
+                            <div class="flex justify-center overflow-auto" id="train-output-${idx}"></div>
+                        </div>
+                    </div>
+                `;
+                trainingContainer.appendChild(pairEl);
+
+                // Determine cell size based on grid dimensions
+                const maxDim = Math.max(
+                    pair.input[0]?.length || 0, pair.input.length || 0,
+                    pair.output[0]?.length || 0, pair.output.length || 0
+                );
+                const cellSize = maxDim > 15 ? '1.25rem' : maxDim > 10 ? '1.5rem' : '2rem';
+
+                pairEl.querySelector(`#train-input-${idx}`).appendChild(
+                    renderGrid(pair.input, { cellSize, showValues: true })
+                );
+                pairEl.querySelector(`#train-output-${idx}`).appendChild(
+                    renderGrid(pair.output, { cellSize, showValues: true })
+                );
+            });
+
+            // Test input (read-only)
+            const testPair = puzzle.test?.[0];
+            if (testPair) {
+                const maxDim = Math.max(
+                    testPair.input[0]?.length || 0, testPair.input.length || 0,
+                    testPair.output[0]?.length || 0, testPair.output.length || 0
+                );
+                const cellSize = maxDim > 15 ? '1.25rem' : maxDim > 10 ? '1.5rem' : '2rem';
+
+                const testInputEl = document.getElementById('test-input-grid');
+                testInputEl.innerHTML = '';
+                testInputEl.appendChild(renderGrid(testPair.input, { cellSize, showValues: true }));
+
+                // Editable answer grid (same dimensions as expected output)
+                const rows = testPair.output.length;
+                const cols = testPair.output[0]?.length || 0;
+                const blankGrid = createBlankGrid(rows, cols);
+
+                const answerEl = document.getElementById('answer-grid');
+                answerEl.innerHTML = '';
+                answerEditor = renderEditableGrid(blankGrid, {
+                    cellSize,
+                    container: answerEl,
+                    selectedColor: 0,
+                });
+
+                // Color palette
+                const paletteEl = document.getElementById('color-palette');
+                paletteEl.innerHTML = '';
+                paletteEl.appendChild(renderPalette((color) => {
+                    answerEditor.setSelectedColor(color);
+                }, 0));
+            }
+
+            // Reset result feedback
+            document.getElementById('result-feedback').classList.add('hidden');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function closePuzzle() {
+            document.getElementById('solve-view').classList.add('hidden');
+            document.getElementById('browser-view').classList.remove('hidden');
+            history.pushState(null, '', 'play.html');
+            currentPuzzle = null;
+            answerEditor = null;
+        }
+
+        function clearAnswer() {
+            if (!answerEditor || !currentPuzzle) return;
+            const testPair = currentPuzzle.test[0];
+            const rows = testPair.output.length;
+            const cols = testPair.output[0]?.length || 0;
+            answerEditor.setData(createBlankGrid(rows, cols));
+        }
+
+        function copyInputToAnswer() {
+            if (!answerEditor || !currentPuzzle) return;
+            const testInput = currentPuzzle.test[0].input;
+            const expectedOutput = currentPuzzle.test[0].output;
+
+            // If input and output have same dimensions, copy input
+            if (testInput.length === expectedOutput.length &&
+                testInput[0]?.length === expectedOutput[0]?.length) {
+                answerEditor.setData(testInput.map(row => row.map(v => parseInt(v) || 0)));
+            } else {
+                showToast('Input and output have different dimensions — cannot copy directly', 'bg-yellow-600');
+            }
+        }
+
+        async function checkAnswer() {
+            if (!answerEditor || !currentPuzzle) return;
+
+            const userAnswer = answerEditor.getData();
+            const expected = currentPuzzle.test[0].output;
+            const correct = gridsEqual(userAnswer, expected);
+
+            // Record attempt
+            try {
+                await recordAttempt(currentPuzzle.id, correct);
+                // Update local stats
+                currentPuzzle.attemptCount = (currentPuzzle.attemptCount || 0) + 1;
+                if (correct) currentPuzzle.solveCount = (currentPuzzle.solveCount || 0) + 1;
+            } catch (e) {
+                console.error('Error recording attempt:', e);
+            }
+
+            // Show feedback
+            const feedback = document.getElementById('result-feedback');
+            const message = document.getElementById('result-message');
+            feedback.classList.remove('hidden');
+
+            if (correct) {
+                message.textContent = 'Correct!';
+                message.className = 'text-2xl font-bold py-4 text-green-400';
+                feedback.className = 'mt-6 text-center solve-success';
+                document.getElementById('expected-output').classList.add('hidden');
+            } else {
+                message.textContent = 'Not quite — try again!';
+                message.className = 'text-2xl font-bold py-4 text-red-400';
+                feedback.className = 'mt-6 text-center solve-fail';
+
+                // Show expected output
+                const expectedSection = document.getElementById('expected-output');
+                expectedSection.classList.remove('hidden');
+                const expectedGridEl = document.getElementById('expected-grid');
+                expectedGridEl.innerHTML = '';
+                const maxDim = Math.max(expected[0]?.length || 0, expected.length || 0);
+                const cellSize = maxDim > 15 ? '1.25rem' : maxDim > 10 ? '1.5rem' : '2rem';
+                expectedGridEl.appendChild(renderGrid(expected, { cellSize, showValues: true }));
+            }
+        }
+
+        // ========== HELPERS ==========
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showToast(msg, bg = 'bg-green-600') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = `toast ${bg} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Handle browser back button
+        window.addEventListener('popstate', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (!params.get('puzzle')) closePuzzle();
+        });
+    </script>
+</body>
+</html>

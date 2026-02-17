@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARC Puzzles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="text-xl font-bold text-white">MARC Puzzles</a>
+                <div class="flex space-x-6">
+                    <a href="index.html" class="nav-link active text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Home</a>
+                    <a href="play.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Play</a>
+                    <a href="create.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">Create</a>
+                    <a href="about.html" class="nav-link text-gray-300 hover:text-white px-2 py-1 text-sm font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6">
+                    Metaphor-Augmented<br>
+                    <span class="text-indigo-400">Reasoning Challenges</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                    Visual grid puzzles where a metaphor is your only hint. Study the training examples,
+                    discover the hidden rule, and solve the test case.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="play.html" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition">
+                        Start Solving
+                    </a>
+                    <a href="create.html" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition">
+                        Create a Puzzle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="bg-gray-800 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">How It Works</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 rounded-xl p-6 text-center">
+                    <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">1</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Read the Metaphor</h3>
+                    <p class="text-gray-400">Each puzzle comes with a metaphorical hint — a phrase like "The floor is lava" that describes the hidden transformation rule.</p>
+                </div>
+                <div class="bg-gray-900 rounded-xl p-6 text-center">
+                    <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">2</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Study the Examples</h3>
+                    <p class="text-gray-400">Examine training pairs showing input and output grids. Figure out the pattern that transforms each input into its output.</p>
+                </div>
+                <div class="bg-gray-900 rounded-xl p-6 text-center">
+                    <div class="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">3</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Solve the Test</h3>
+                    <p class="text-gray-400">Apply the rule you discovered to the test input. Paint your answer on an interactive grid and check if you're correct!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Example Preview -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white text-center mb-4">Example Puzzle</h2>
+            <p class="text-gray-400 text-center mb-10 text-lg">Metaphor: <span class="text-indigo-400 font-semibold">"The floor is lava"</span></p>
+            <div class="bg-gray-800 rounded-xl p-8 max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="text-center">
+                        <p class="text-sm font-medium text-gray-400 mb-3">Training Input</p>
+                        <div id="example-input" class="flex justify-center"></div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm font-medium text-gray-400 mb-3">Training Output</p>
+                        <div id="example-output" class="flex justify-center"></div>
+                    </div>
+                </div>
+                <p class="text-gray-500 text-center mt-6 text-sm italic">Can you see the rule? The "lava" (yellow/4) rises from the bottom, and objects not touching the ground get replaced...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / CTA -->
+    <section class="bg-gray-800 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Community Puzzles</h2>
+            <p class="text-gray-400 mb-8 text-lg">Browse puzzles created by researchers and enthusiasts, or submit your own for review.</p>
+            <div class="flex justify-center gap-4">
+                <a href="play.html" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg transition">
+                    Browse Puzzles
+                </a>
+                <a href="create.html" class="border border-indigo-500 text-indigo-400 hover:bg-indigo-600 hover:text-white font-bold py-3 px-8 rounded-lg transition">
+                    Submit a Puzzle
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-sm">
+            <p>MARC Puzzles — Metaphor-Augmented Reasoning for Cognition</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="about.html" class="hover:text-gray-300">About</a>
+                <a href="admin.html" class="hover:text-gray-300">Admin</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/grid-renderer.js"></script>
+    <script>
+        // Render example puzzle grids on the landing page
+        const exampleInput = [
+            [0, 2, 2, 3],
+            [4, 7, 7, 4],
+            [4, 4, 4, 4]
+        ];
+        const exampleOutput = [
+            [0, 2, 2, 0],
+            [0, 7, 7, 0],
+            [4, 0, 0, 4]
+        ];
+
+        document.getElementById('example-input').appendChild(
+            renderGrid(exampleInput, { cellSize: '2.5rem', showValues: true })
+        );
+        document.getElementById('example-output').appendChild(
+            renderGrid(exampleOutput, { cellSize: '2.5rem', showValues: true })
+        );
+    </script>
+</body>
+</html>
